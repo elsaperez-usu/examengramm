@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Advanced Spanish Grammar for Translation · CTIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" id="brandText">Elsa Pérez, PhD · CTIS</span>
+      <span class="brand-sub" id="instText"></span>
+    </div>
+    <div class="status" id="statusBar" hidden>
+      <span class="who" id="whoText"></span>
+      <span class="timer" id="timer" aria-live="polite">--:--</span>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- REGISTRATION -->
+  <section id="screen-register" class="screen card narrow">
+    <h1 id="examTitle">Advanced Spanish Grammar for Translation</h1>
+    <p class="subtitle" id="examSubtitle"></p>
+    <form id="registerForm" autocomplete="off" novalidate>
+      <label>Full name
+        <input type="text" id="regName" required maxlength="80" spellcheck="false">
+      </label>
+      <label><span id="idLabel">A-number</span>
+        <input type="text" id="regId" required maxlength="20" spellcheck="false">
+      </label>
+      <label>USU email
+        <input type="email" id="regEmail" required maxlength="100" spellcheck="false">
+      </label>
+      <label>Course / section <span class="opt">(optional)</span>
+        <input type="text" id="regCourse" maxlength="60" spellcheck="false">
+      </label>
+      <label>Access code
+        <input type="text" id="regCode" required maxlength="40" spellcheck="false" autocapitalize="characters">
+      </label>
+      <label class="check">
+        <input type="checkbox" id="regHonor" required>
+        <span>I will complete this test on my own, without dictionaries, translation tools, AI, notes, or help from other people.</span>
+      </label>
+      <p class="error" id="regError" role="alert"></p>
+      <button type="submit" class="btn primary">Register and continue</button>
+    </form>
+  </section>
+
+  <!-- INSTRUCTIONS -->
+  <section id="screen-instructions" class="screen card narrow" hidden>
+    <h2>Before you begin</h2>
+    <div class="instructions">
+      <p>This test has two parts and 70 items in total.</p>
+      <table class="structure">
+        <thead><tr><th>Part</th><th>Task</th><th>Items</th></tr></thead>
+        <tbody>
+          <tr><td>I-A</td><td>Multiple choice, English → Spanish</td><td>1–40</td></tr>
+          <tr><td>I-B</td><td>Multiple choice, Spanish → English</td><td>41–50</td></tr>
+          <tr><td>II-A</td><td>Translation, English → Spanish</td><td>1–10</td></tr>
+          <tr><td>II-B</td><td>Translation, Spanish → English</td><td>11–20</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Part I:</strong> choose the most correct rendering according to standard norms. Only one option is correct.</li>
+        <li><strong>Part II:</strong> translate each sentence completely. Spell-check, autocorrect, and pasting are turned off. Use the accent buttons under each Spanish answer box if you need them.</li>
+        <li id="timeRule"></li>
+        <li>Your answers are saved on this computer as you work. If the page reloads, register again with the same information to continue.</li>
+        <li>Stay on this page. Leaving the window, switching tabs, exiting full screen, and paste attempts are recorded in the report sent to your instructor.</li>
+        <li>You can move between parts freely. When you finish, select <strong>Submit test</strong>. You can only submit once.</li>
+      </ul>
+    </div>
+    <button class="btn primary" id="startBtn">Start the test</button>
+  </section>
+
+  <!-- EXAM -->
+  <section id="screen-exam" class="screen" hidden>
+    <nav class="parts" id="partTabs" aria-label="Test parts"></nav>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <p class="progress-text" id="progressText"></p>
+    <div id="partContainer"></div>
+    <div class="exam-footer">
+      <button class="btn" id="prevBtn">← Previous part</button>
+      <button class="btn" id="nextBtn">Next part →</button>
+      <button class="btn primary" id="submitBtn">Submit test</button>
+    </div>
+  </section>
+
+  <!-- DONE -->
+  <section id="screen-done" class="screen card narrow" hidden>
+    <h2 id="doneTitle">Test submitted</h2>
+    <div id="doneBody"></div>
+    <div class="done-actions">
+      <button class="btn" id="retryBtn" hidden>Try sending again</button>
+      <button class="btn" id="receiptBtn">Download my receipt</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Confirm dialog -->
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">Submit the test?</h3>
+    <p id="confirmText"></p>
+    <div class="modal-actions">
+      <button class="btn" id="confirmCancel">Keep working</button>
+      <button class="btn primary" id="confirmOk">Submit now</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="sha256.js"></script>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
