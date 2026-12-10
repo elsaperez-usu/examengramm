@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Access code hash generator</title>
+<style>
+  body { font-family: "Source Sans 3", Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #1d232b; }
+  h1 { font-family: Georgia, serif; color: #0f2439; font-size: 1.5rem; }
+  input { font: inherit; padding: 8px 10px; width: 100%; box-sizing: border-box; text-transform: uppercase; }
+  code { display: block; background: #f3f5f8; padding: 12px; margin-top: 12px; word-break: break-all; font-size: .95rem; }
+  p { line-height: 1.5; }
+</style>
+</head>
+<body>
+<h1>Access code hash generator</h1>
+<p>Type a new access code. Copy the line below into <b>accessCodeHashes</b> in <b>config.js</b>. Codes are not case-sensitive. You can list several codes (for example, one per section).</p>
+<input id="code" placeholder="e.g. SPAN-SPRING-27" autocomplete="off">
+<code id="out">"…",</code>
+<script src="../sha256.js"></script>
+<script>
+  document.getElementById("code").addEventListener("input", function (e) {
+    var c = e.target.value.trim().toUpperCase();
+    document.getElementById("out").textContent = c ? '"' + window.sha256(c) + '",' : '"…",';
+  });
+</script>
+</body>
+</html>
